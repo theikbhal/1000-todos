@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1000 Todos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-top">
+        <h1 class="logo">1000 ✓</h1>
+        <div class="header-actions">
+          <div class="stats-row">
+            <span class="stat" id="statStreak">🔥 0</span>
+            <span class="stat" id="statLevel">⭐ Lv.1</span>
+            <span class="stat" id="statPoints">💎 0</span>
+          </div>
+          <button id="themeToggle" class="icon-btn" title="Toggle theme">🌙</button>
+        </div>
+      </div>
+      <div class="progress-container">
+        <div class="progress-bar" id="progressBar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-text" id="progressText">0 / 1000</span>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="tab-bar" id="tabBar">
+        <button class="tab active" data-view="today">Today</button>
+        <button class="tab" data-view="week">Week</button>
+        <button class="tab" data-view="all">All</button>
+      </div>
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search todos..." />
+      </div>
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="active">Active</button>
+        <button class="filter-btn" data-filter="done">Done</button>
+      </div>
+    </div>
+
+    <main class="main" id="todoList"></main>
+
+    <footer class="footer">
+      <span id="footerQuote">"The secret of getting ahead is getting started."</span>
+    </footer>
+  </div>
+
+  <div class="celebration-overlay" id="celebrationOverlay">
+    <div class="celebration-content">
+      <div class="celebration-emoji" id="celebrationEmoji">🎉</div>
+      <div class="celebration-title" id="celebrationTitle">Achievement Unlocked!</div>
+      <div class="celebration-desc" id="celebrationDesc"></div>
+    </div>
+  </div>
+
+  <div id="confettiContainer"></div>
+
+  <div class="modal-overlay" id="noteModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Add Note</h3>
+        <button class="icon-btn" id="closeModal">✕</button>
+      </div>
+      <textarea id="noteTextarea" placeholder="Write a note...&#10;&#10;Links are automatically highlighted."></textarea>
+      <div class="modal-footer">
+        <span class="note-hint">URLs are auto-linked 🔗</span>
+        <button class="btn-primary" id="saveNote">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
